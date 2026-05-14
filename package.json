@@ -1,9 +1,9 @@
 {
-  "name": "worker-gleam-template",
+  "name": "deadoralive",
   "version": "1.0.0",
-  "description": "Cloudflare worker Gleam template",
+  "description": "サーバ死活監視",
   "type": "module",
-  "author": "Louis Pilfold <louis@lpil.uk>",
+  "author": "kusanaginoturugi <kusanaginoturugi@gmail.com>",
   "license": "Apache-2.0",
   "scripts": {
     "dev": "wrangler dev",

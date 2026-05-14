@@ -1,0 +1,19 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "deadoralive",
+	"main": "build/dev/javascript/worker/index.js",
+	"compatibility_date": "2023-09-22",
+	"build": [
+		{
+			"command": "gleam build",
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "deadoralivedb",
+			"database_id": "64b23cbb-e79c-43d7-a035-8b9ca01dde13",
+			"remote": true
+		}
+	]
+}

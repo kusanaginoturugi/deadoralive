@@ -1,6 +1,0 @@
-name = "deadoralive"
-main = "build/dev/javascript/worker/index.js"
-compatibility_date = "2023-09-22"
-
-[build]
-command = "gleam build"
