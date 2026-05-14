@@ -1,8 +1,8 @@
 //// Getting the temperature of a given location using
 //// https://openweathermap.org/. Thanks openweathermap!
 
-import gleam/javascript/promise.{Promise}
-import gleam/dynamic.{DecodeError, Dynamic}
+import gleam/javascript/promise.{type Promise}
+import gleam/dynamic/decode
 import gleam/http.{Get}
 import gleam/http/request
 import gleam/result
@@ -30,15 +30,15 @@ pub fn get_temperature(
   use resp <- promise.try_await(
     fetch.send(req)
     |> promise.try_await(fetch.read_json_body)
-    |> promise.map(result.nil_error),
+    |> promise.map(fn(r) { result.replace_error(r, Nil) }),
   )
 
   resp.body
   |> decode_temperature
-  |> result.nil_error
+  |> result.replace_error(Nil)
   |> promise.resolve
 }
 
-fn decode_temperature(json: Dynamic) -> Result(Float, List(DecodeError)) {
-  dynamic.field("main", dynamic.field("temp", dynamic.float))(json)
+fn decode_temperature(json: decode.Dynamic) -> Result(Float, List(decode.DecodeError)) {
+  decode.run(json, decode.at(["main", "temp"], decode.float))
 }

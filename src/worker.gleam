@@ -1,5 +1,5 @@
-import cloudflare/workers.{Environment, ExecutionContext, Request, Response}
-import gleam/javascript/promise.{Promise}
+import cloudflare/workers.{type Environment, type ExecutionContext, type Request, type Response}
+import gleam/javascript/promise.{type Promise}
 import gleam/string
 import gleam/float
 import openweathermap

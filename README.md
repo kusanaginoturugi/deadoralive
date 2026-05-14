@@ -1,40 +1,36 @@
 # workers-gleam-template ✨
 
-A batteries included template for kick starting a Gleam Cloudflare worker project.
+Gleam の Cloudflare Worker プロジェクトをすぐに始められる、必要なものをすべて含んだテンプレート。
 
-## 🔋 Getting Started
+## 🔋 はじめ方
 
-This template uses Wrangler, the CloudFlare Workers CLI. If you are not already
-familiar with the tool then I recommend that you get familiar with it, and
-configure it to work with your [Cloudflare account](https://dash.cloudflare.com).
-Documentation can be found [here][wrangler-docs].
+このテンプレートは Cloudflare Workers の CLI ツールである Wrangler を使う。まだ使ったことがなければ、ドキュメントを読んで [Cloudflare アカウント](https://dash.cloudflare.com)と連携させておくといい。
+ドキュメントは[こちら][wrangler-docs]。
 
 [wrangler-docs]: https://developers.cloudflare.com/workers/tooling/wrangler/
 
-To generate using Wrangler, run this command:
+Wrangler でプロジェクトを生成するには、次のコマンドを実行する:
 
 ```sh
 npx wrangler generate my-gleam-project https://github.com/lpil/gleam-cloudflare-worker
 ```
 
-This example uses the OpenWeatherMap API, so create a file at `.dev.vars` with
-an API key, and add it to CloudFlare Secrets if you wish to publish to
-CloudFlare.
+このサンプルは OpenWeatherMap API を使っている。`.dev.vars` ファイルを作って API キーを設定し、Cloudflare にデプロイするなら Cloudflare Secrets にも登録しておく。
 
 ```sh
-# Local development secret
+# ローカル開発用のシークレット
 echo "OPEN_WEATHER_MAP_API_KEY=your api key goes here" >> .dev.vars
 
-# Cloudflare production secret
+# Cloudflare 本番用のシークレット
 npx wrangler secret put OPEN_WEATHER_MAP_API_KEY
 ```
 
-## 📝 Usage
+## 📝 使い方
 
 ```sh
-# Run a local development server
+# ローカル開発サーバーを起動
 npm run dev
 
-# Deploy to Cloudflare
+# Cloudflare にデプロイ
 npm run deploy
 ```
